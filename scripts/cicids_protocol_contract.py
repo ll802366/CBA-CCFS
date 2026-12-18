@@ -1,4 +1,4 @@
-"""DEC-145 Track A frozen R38 inputs, splits and artifact identities."""
+"""Repaired CICIDS2017 split definitions, calibration contracts, and evaluation schemas."""
 from functools import cache
 import csv
 import hashlib
@@ -10,7 +10,7 @@ import re
 import statistics
 import zipfile
 
-from _dec145_support import (AccessAudit as BaseAudit, GIB, HERE, array_sha, digest, guard_path,
+from cicids_runtime_support import (AccessAudit as BaseAudit, GIB, HERE, array_sha, digest, guard_path,
                             load_ledger, read_archive, read_json, require, snapshot, prediction)
 import numpy as np
 from scipy.stats import binom
@@ -293,7 +293,6 @@ def impute(matrix, medians=None):
     return medians
 
 
-
 def fit_matrices(out, mode, labels, mask):
     fit, held = labels["fit_rows"], labels["eval_rows"]
     data = bank_rows(out, mode, "FIT", {"fit": fit, "holdout": held}, mask, len(fit) + len(held))
@@ -317,10 +316,8 @@ def unit_id(unit):
     return f"{scope}__s{seed}__{method}"
 
 
-
 def mask_hash(mask):
     return hashlib.sha256(json.dumps(list(mask), separators=(",", ":")).encode()).hexdigest()
-
 
 
 def model_id(unit, clf):
@@ -632,7 +629,3 @@ def calibration(peaks):
 
 def divide(a, b):
     return a / b if b else 0.0
-
-
-
-

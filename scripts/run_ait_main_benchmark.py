@@ -1,4 +1,4 @@
-"""Run the DEC-154 AIT_MAIN symmetric study, or replay sealed checkpoints."""
+"""Runner for the AIT Main symmetric comparison between CBA-CCFS and SHAP-15."""
 import sys
 from time import perf_counter
 
@@ -14,7 +14,7 @@ import os
 import types
 import warnings
 
-import dec154_contract as c
+import ait_main_protocol_contract as c
 import numpy as np
 
 
@@ -87,7 +87,7 @@ def selector_worker(out, mode, cache_path, seed, x, y, proof):
     path, sha = c.PINNED["selector"]
     raw = path.read_bytes()
     c.require(c.hashlib.sha256(raw).hexdigest() == sha, "Pinned DEC-149 selector source changed")
-    module = types.ModuleType("dec149_tree_shap15")
+    module = types.ModuleType("shap15_baseline")
     exec(compile(raw, str(path), "exec"), module.__dict__)
     fits = []
 

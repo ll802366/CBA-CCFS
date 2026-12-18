@@ -1,4 +1,4 @@
-"""DEC-154 frozen identities, storage, role gates, and publication schema."""
+"""AIT Main domain data roles, calibration contracts, and symmetric benchmark schemas."""
 import os
 import sys
 
@@ -434,7 +434,7 @@ class Cache:
         return result
 
     def blocks(self, rows, member, dtype, columns):
-        # Follow the DEC-145 stored, row-major NPY slice pattern. Bulk reads
+        # Follow the stored row-major NPY slice pattern. Bulk reads
         # touch only authorized row spans and retain only requested columns.
         dtype = np.dtype(dtype)
         width = 1 if columns is None else WIDTH

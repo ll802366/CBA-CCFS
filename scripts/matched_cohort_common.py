@@ -1,4 +1,4 @@
-"""DEC-150 isolation, immutable input contracts, checkpoints and score replay."""
+"""Shared isolation contracts, checkpoint handling, and score replay for matched-cohort studies."""
 import sys
 sys.dont_write_bytecode = True
 

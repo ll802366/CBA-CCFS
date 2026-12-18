@@ -1,4 +1,4 @@
-"""Stages C, U and D: pinned clustering, shared OOF routing and G_Full fits."""
+"""AIT-NDS v2 class-conditional clustering, out-of-fold tree routing, and CBA-CCFS selection."""
 
 import sys
 
@@ -18,7 +18,7 @@ from sklearn.neural_network import MLPClassifier
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
-import dec126_plan0_contract as c
+import ait_protocol_contract as c
 
 PARITY_ARRAYS = ("global_rf", "global_hgb", "tail_rf", "tail_hgb")
 SAMPLING_FIELDS = ("n_train_rows", "n_train_pos", "n_train_neg")

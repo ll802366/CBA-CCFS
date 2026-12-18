@@ -1,10 +1,10 @@
-"""Six-domain UI-228 equal-cohort G_Full selection using frozen functions."""
+"""Six-domain matched-supervised-cohort CBA-CCFS feature selection."""
 from functools import cache
 import gc
 from time import perf_counter
 from types import SimpleNamespace
 
-import dec150_common as c
+import matched_cohort_common as c
 import numpy as np
 from scipy.stats import rankdata
 
@@ -27,7 +27,7 @@ RHO_CLONE = .90
 
 @cache
 def frozen():
-    # DEC115 runner and DEC103 are provenance pins in UI-228. Their CLI code is never executed.
+    # Upstream provenance references; their CLI entry points are never executed here.
     for key in ("s115", "s103"):
         path, pin = PIN[key]
         c.check(c.EX / path, pin)

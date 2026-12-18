@@ -1,8 +1,6 @@
-"""UI-225-D | RF-XGB-TreeSHAP-C20Rank15 (adaptation; not an author 15-column arm).
-Can Kilic & Gokhan Sengul, IEEE Access 14 (2026): 90926-90936.
-DOI 10.1109/ACCESS.2026.3703481, II.B, II.D-F, III.A, tables 3-4.
-Only the coordinator supplies eligible FIT predictors and original binary labels.
-No file I/O, source identifiers, thresholds, validation, downstream fits or tuning.
+"""Local 15-feature binary RF/XGBoost TreeSHAP baseline adaptation (SHAP-15).
+
+Adapted from Kılıç and Şengül, IEEE Access 14 (2026) 90926-90936 (DOI: 10.1109/ACCESS.2026.3703481).
 """
 import hashlib
 from time import perf_counter

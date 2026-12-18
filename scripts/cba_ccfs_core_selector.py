@@ -1,4 +1,4 @@
-"""FIT-only tail-margin minimax progressive feature compaction."""
+"""Training-only CBA-CCFS feature selection: class-conditional clustering and sampling utilities."""
 
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import blake2b
@@ -352,7 +352,7 @@ def _clone_similarity(X, labels):
 def _clusters(similarity, width):
     if similarity is None:
         return [[j] for j in range(width)]
-    # As in DEC-096, visit canonical columns and admit a column to the first
+    # Visit canonical columns in ascending order and admit a column to the first
     # cluster to which it has a complete linkage.
     groups = []
     for j in range(width):

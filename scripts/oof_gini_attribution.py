@@ -1,4 +1,4 @@
-"""Locked DEC-115 weight, tree-routing, and decision primitives."""
+"""Class-balanced out-of-fold Gini separation and tree-routing primitives for CBA-CCFS."""
 
 import numpy as np
 from scipy.stats import rankdata

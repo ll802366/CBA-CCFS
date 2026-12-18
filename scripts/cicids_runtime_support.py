@@ -1,4 +1,4 @@
-"""Shared I/O, process supervision, checkpoints and evidence checks for DEC-145."""
+"""Shared runtime I/O, resource supervision, and checkpoint utilities for CICIDS2017."""
 import os
 import sys
 
@@ -72,7 +72,6 @@ def guard_path(path, root, *, child=True):
 
 def output_path(path):
     return guard_path(path.absolute(), HERE)
-
 
 
 def json_bytes(value):
@@ -162,7 +161,6 @@ def file_lock(path, *, wait=False):
         finally:
             stream.seek(0)
             msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
-
 
 
 def bind_run(out, track, mode):
@@ -446,8 +444,6 @@ class TableAudit:
         self.rows[path.name] = count
 
 
-
-
 def score_files(out, mode, tables, names, summary_name, **evidence):
     for name, rows in zip(names, tables, strict=True):
         write_csv(out / name, rows)
@@ -697,4 +693,3 @@ def managed_verify(args, *, started, out, install_audit, replay, script, receipt
         print("\n".join(result.get("errors", [])), file=sys.stderr)
         return 1
     return 0
-

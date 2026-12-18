@@ -1,4 +1,4 @@
-"""Reconstruct DEC-154 from raw predictions and labels without importing sklearn."""
+"""Zero-sklearn independent metric verifier for the AIT Main benchmark."""
 import sys
 from time import perf_counter
 
@@ -28,7 +28,7 @@ reject_sklearn()
 import argparse
 import math
 
-import dec154_contract as c
+import ait_main_protocol_contract as c
 import numpy as np
 
 

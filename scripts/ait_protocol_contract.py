@@ -1,4 +1,4 @@
-"""Plan 0 protocol, bounded source I/O, checkpoint transactions and fit accounting."""
+"""AIT-NDS v2 evaluation protocol, bounded source I/O, and checkpoint contracts."""
 
 import sys
 
