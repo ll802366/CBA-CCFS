@@ -1,6 +1,6 @@
 # CBA-CCFS: Code and Feature-Mask Release
 
-This repository accompanies *Class-conditional cluster consensus feature selection for network intrusion detection* (Guangfu Wu, Xin Li, and Ganghua Ye).
+This repository accompanies *Class-conditional cluster consensus feature selection for network intrusion detection* (Guangfu Wu, Xin Li, Daojing He, Sammy Chan, and Ganghua Ye).
 
 ## Repository Structure
 
